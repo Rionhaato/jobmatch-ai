@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobMatch AI</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Application navigation">
+      <div class="brand">
+        <div class="brand-mark">JM</div>
+        <div>
+          <strong>JobMatch AI</strong>
+          <span>Resume intelligence</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <a class="active" href="#analysis">Analysis</a>
+        <a href="#tracker">Tracker</a>
+        <a href="#insights">Insights</a>
+      </nav>
+
+      <div class="profile-card">
+        <span class="eyebrow">Portfolio Project</span>
+        <strong>Full Stack Developer</strong>
+        <p>AI-assisted job matching workflow built for career-focused applicants.</p>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="hero" id="analysis">
+        <div class="hero-copy">
+          <span class="eyebrow">AI-ready Job Application Assistant</span>
+          <h1>Compare your resume against a job post in seconds.</h1>
+          <p>
+            Paste a resume and job description to score alignment, find missing skills,
+            and generate focused improvement suggestions using a local analysis engine
+            designed for a future AI API backend.
+          </p>
+          <div class="hero-proof" aria-label="Project highlights">
+            <span>Skill scoring</span>
+            <span>Gap analysis</span>
+            <span>Resume bullets</span>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="ai-card" aria-hidden="true">
+            <div class="ai-card-top">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="ai-orbit">
+              <div class="ai-core">AI</div>
+              <div class="orbit-line one"></div>
+              <div class="orbit-line two"></div>
+            </div>
+            <div class="mini-bars">
+              <span style="--bar: 88%"></span>
+              <span style="--bar: 64%"></span>
+              <span style="--bar: 76%"></span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-button" id="loadSampleBtn"><span>Load sample</span></button>
+            <button class="secondary-button" id="clearBtn"><span>Clear</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="analysis-grid">
+        <form class="input-panel" id="matchForm">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">Input</span>
+              <h2>Application Materials</h2>
+            </div>
+          </div>
+
+          <div class="preset-row" aria-label="Sample job presets">
+            <button class="preset-button" type="button" data-preset="fullstack">Full Stack</button>
+            <button class="preset-button" type="button" data-preset="frontend">Frontend</button>
+            <button class="preset-button" type="button" data-preset="backend">Backend</button>
+            <button class="preset-button" type="button" data-preset="ai">AI Product</button>
+          </div>
+
+          <label for="resumeInput">Resume</label>
+          <textarea id="resumeInput" rows="12" placeholder="Paste your resume text here..."></textarea>
+
+          <label for="jobInput">Job description</label>
+          <textarea id="jobInput" rows="12" placeholder="Paste the job post here..."></textarea>
+
+          <button class="primary-button full" type="submit"><span>Analyze match</span></button>
+        </form>
+
+        <section class="results-panel" aria-live="polite">
+          <div class="score-card">
+            <div>
+              <span class="eyebrow">Match Score</span>
+              <strong id="scoreValue">--</strong>
+            </div>
+            <div class="score-ring" id="scoreRing" style="--score: 0">
+              <span id="scorePercent">0%</span>
+            </div>
+          </div>
+
+          <div class="result-section">
+            <div class="section-heading">
+              <h2>Resume Summary</h2>
+            </div>
+            <p class="summary-text" id="summaryText">Run an analysis to see the strongest positioning for this role.</p>
+          </div>
+
+          <div class="result-section">
+            <div class="section-heading">
+              <h2>Category Breakdown</h2>
+              <span id="categoryCount">0 categories</span>
+            </div>
+            <div class="category-list" id="categoryList"></div>
+          </div>
+
+          <div class="result-section">
+            <div class="section-heading">
+              <h2>Matched Skills</h2>
+              <span id="matchedCount">0 found</span>
+            </div>
+            <div class="chip-list" id="matchedSkills"></div>
+          </div>
+
+          <div class="result-section">
+            <div class="section-heading">
+              <h2>Skill Gaps</h2>
+              <span id="missingCount">0 missing</span>
+            </div>
+            <div class="chip-list warning" id="missingSkills"></div>
+          </div>
+
+          <div class="result-section">
+            <div class="section-heading">
+              <h2>Suggested Resume Bullets</h2>
+            </div>
+            <ul class="suggestion-list" id="suggestions">
+              <li>Run an analysis to generate tailored bullet points.</li>
+            </ul>
+          </div>
+        </section>
+      </section>
+
+      <section class="dashboard-row" id="tracker">
+        <article class="metric-card">
+          <span class="metric-icon"></span>
+          <span>Applications tracked</span>
+          <strong>18</strong>
+          <small>5 interviews, 3 follow-ups due</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon teal"></span>
+          <span>Average match</span>
+          <strong id="averageMatch">72%</strong>
+          <small>Based on saved job targets</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon gold"></span>
+          <span>Top gap</span>
+          <strong id="topGap">TypeScript</strong>
+          <small>Appears in 7 target roles</small>
+        </article>
+      </section>
+
+      <section class="tracker-grid" id="insights">
+        <article class="table-panel">
+          <div class="section-heading">
+            <h2>Application Pipeline</h2>
+            <span>Demo data</span>
+          </div>
+          <div class="pipeline-table">
+            <div class="table-row table-head">
+              <span>Company</span>
+              <span>Role</span>
+              <span>Status</span>
+              <span>Match</span>
+            </div>
+            <div class="table-row">
+              <span>Northstar Labs</span>
+              <span>Junior Full Stack Developer</span>
+              <span class="status interview">Interview</span>
+              <span>84%</span>
+            </div>
+            <div class="table-row">
+              <span>BrightCart</span>
+              <span>Frontend Engineer</span>
+              <span class="status applied">Applied</span>
+              <span>76%</span>
+            </div>
+            <div class="table-row">
+              <span>CloudDesk</span>
+              <span>Backend Developer</span>
+              <span class="status saved">Saved</span>
+              <span>68%</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="insight-panel">
+          <div class="section-heading">
+            <h2>Recruiter-Ready Highlights</h2>
+          </div>
+          <ul>
+            <li>Resume-to-job keyword scoring</li>
+            <li>Skill gap detection and prioritization</li>
+            <li>Tailored bullet generation</li>
+            <li>Application pipeline dashboard</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
